@@ -424,11 +424,19 @@ function main(): void {
     budget = Math.min(budgetFor(W, H), left > 20000000 ? left : 20000000);
     abortFlag = false;
 
+    // A puzzle outside the scratch sizes (a set is drawn at 15..70 a side) cannot be reasoned about
+    // here; answer it anyway, in the right shape, so the set keeps its shape for the others.
+    let fits = W <= MAXN - 1 && H <= MAXN - 1;
+    for (const c of rowClue) if (c.length > MAXK) fits = false;
+    for (const c of colClue) if (c.length > MAXK) fits = false;
+
     let solved = false;
-    try {
-      solved = solveGrid();
-    } catch {
-      solved = false;
+    if (fits) {
+      try {
+        solved = solveGrid();
+      } catch {
+        solved = false;
+      }
     }
 
     const rows: string[] = [];
