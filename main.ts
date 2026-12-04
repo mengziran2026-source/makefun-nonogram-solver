@@ -10,7 +10,7 @@
 //      tightest constraint in the puzzle) and, inside it, the cell nearest a coin flip; try the
 //      likelier value first. A line with no completion at all is a contradiction.
 //
-// The work a puzzle may spend is counted in line solves, never in wall-clock time, so two runs on the
+// The work a puzzle may spend is counted in DP operations, never in wall-clock time, so two runs on the
 // same input do exactly the same thing and produce the same answer byte for byte.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
